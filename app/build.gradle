@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+def ver = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
+android {
+    namespace 'hr.whitebelt.wbtimer'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'hr.whitebelt.wbtimer'
+        minSdk 24
+        targetSdk 34
+        versionCode ver
+        versionName "1.${ver}"
+    }
+    signingConfigs {
+        release {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'wbtimer'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
