@@ -510,7 +510,41 @@ function render(){
   $('fgoIcon').innerHTML=st.running?PAUSE:PLAY;
   $('modes').classList.toggle('locked',st.running);
   document.title=st.running?`${clock} · WB Timer`:'WB Timer';
+  pushStatus(false);
 }
+
+/* ---------- Android notification (live time left while the app is in the background) ---------- */
+let lastSig='';
+function pushStatus(force){
+  if(!window.WBNative||!WBNative.status)return;
+  const m=cfg.mode,ph=st.phase,active=ph!=='idle'&&ph!=='done';
+  const sig=[m,ph,st.running,st.round,st.laps.length].join('|');
+  if(sig===lastSig&&!force)return;lastSig=sig;
+  const o={active,done:ph==='done',running:st.running};
+  if(ph==='done'){
+    o.title=m==='cd'?'Time!':'Done – oss!';
+    o.text=m==='cd'?`Countdown ${fmt(cfg.cd)} finished`:`${cfg.k} rounds finished`;
+  }else if(active){
+    const p=st.running?'':'Paused · ';
+    if(m==='sw'){
+      o.down=false;o.when=Date.now()-st.el*1000;o.color='#17a34a';o.skip='Lap';
+      o.title=p+'Stopwatch'+(st.laps.length?` · lap ${st.laps.length+1}`:'');
+      o.text=st.running?'Running':`${fmtSw(st.el)} on the clock`;
+    }else{
+      o.down=true;o.when=Date.now()+st.left*1000;
+      const name=m==='cd'?'Countdown':{prep:'Get ready',roll:'Roll',rest:'Rest'}[ph];
+      o.color=ph==='prep'?'#f5b700':ph==='rest'?'#d7263d':'#17a34a';
+      o.title=p+name+(m==='timer'?` · Round ${Math.min(st.round,cfg.k)}/${cfg.k}`:'');
+      if(!st.running)o.text=`${fmt(st.left)} left`;
+      else if(m==='cd')o.text=`Countdown ${fmt(cfg.cd)}`;
+      else o.text=ph==='prep'?`Next: roll ${fmt(cfg.r)}`:ph==='rest'?`Next: round ${st.round+1}`:st.round>=cfg.k?'Last round':cfg.x?`Next: rest ${fmt(cfg.x)}`:'Next: roll';
+      if(m==='timer')o.skip='Skip';
+    }
+  }
+  try{WBNative.status(JSON.stringify(o))}catch(e){}
+}
+window.wbCmd=c=>{if(c==='toggle')toggle();else if(c==='skip')skip();else if(c==='reset')resetAll()};
+document.addEventListener('visibilitychange',()=>{if(st.running)pushStatus(true)});
 
 /* ---------- full screen ---------- */
 let fsAuto=false;
