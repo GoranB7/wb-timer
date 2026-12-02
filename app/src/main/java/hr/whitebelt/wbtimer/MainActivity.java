@@ -56,6 +56,11 @@ public class MainActivity extends Activity {
                 immersive(on);
             });
         }
+
+        @JavascriptInterface
+        public void immersive(final boolean on) {
+            runOnUiThread(() -> MainActivity.this.immersive(on));
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -78,7 +83,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         web.evaluateJavascript(
-            "(function(){if(document.body.classList.contains('fsm')){document.getElementById('fexit').click();return 1}return 0})()",
+            "(window.wbBack?window.wbBack():0)",
             r -> { if (!"1".equals(r)) MainActivity.super.onBackPressed(); });
     }
 }
