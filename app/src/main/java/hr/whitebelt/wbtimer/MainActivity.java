@@ -109,8 +109,9 @@ public class MainActivity extends Activity {
                     b.putBoolean("running", o.optBoolean("running"));
                     b.putBoolean("down", o.optBoolean("down", true));
                     b.putLong("when", o.optLong("when", System.currentTimeMillis()));
-                    if (TimerService.alive) {
-                        getSystemService(NotificationManager.class).notify(TimerService.ID_RUN, TimerService.build(c, b));
+                    b.putDouble("secs", o.optDouble("secs", 0));
+                    if (TimerService.alive && TimerService.inst != null) {
+                        TimerService.update(b);
                     } else {
                         svc.putExtras(b);
                         if (Build.VERSION.SDK_INT >= 26) startForegroundService(svc); else startService(svc);
