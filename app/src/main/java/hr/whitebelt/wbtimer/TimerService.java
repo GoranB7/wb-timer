@@ -159,7 +159,6 @@ public class TimerService extends Service {
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setColor(color(b.getString("color", "#17a34a")))
-                .setColorized(true)
                 .setCategory(Notification.CATEGORY_STOPWATCH)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setContentIntent(openApp(c));
