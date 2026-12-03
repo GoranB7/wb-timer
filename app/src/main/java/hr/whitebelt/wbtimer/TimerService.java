@@ -17,7 +17,7 @@ import android.os.Looper;
 
 /** Keeps the app alive while a timer runs and shows the live "time left" notification. */
 public class TimerService extends Service {
-    static final String CH_RUN = "running";
+    static final String CH_RUN = "live";
     static final String CH_DONE = "done";
     static final int ID_RUN = 7;
     static final int ID_DONE = 8;
@@ -88,15 +88,20 @@ public class TimerService extends Service {
     static void channels(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
+        try { nm.deleteNotificationChannel("running"); } catch (Exception ignored) {}
         if (nm.getNotificationChannel(CH_RUN) == null) {
-            NotificationChannel ch = new NotificationChannel(CH_RUN, "Running timer", NotificationManager.IMPORTANCE_LOW);
-            ch.setDescription("Shows the time left while a timer runs");
+            NotificationChannel ch = new NotificationChannel(CH_RUN, "Running timer", NotificationManager.IMPORTANCE_DEFAULT);
+            ch.setDescription("Shows the time left while a timer runs, also on the lock screen");
             ch.setShowBadge(false);
+            ch.setSound(null, null);
+            ch.enableVibration(false);
+            ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             nm.createNotificationChannel(ch);
         }
         if (nm.getNotificationChannel(CH_DONE) == null) {
             NotificationChannel ch = new NotificationChannel(CH_DONE, "Timer finished", NotificationManager.IMPORTANCE_DEFAULT);
             ch.setSound(null, null);
+            ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             nm.createNotificationChannel(ch);
         }
     }
@@ -154,6 +159,7 @@ public class TimerService extends Service {
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setColor(color(b.getString("color", "#17a34a")))
+                .setColorized(true)
                 .setCategory(Notification.CATEGORY_STOPWATCH)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setContentIntent(openApp(c));

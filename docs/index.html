@@ -37,7 +37,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 .modes button[aria-selected=true]{background:#fff;color:#000}
 .modes.locked button:not([aria-selected=true]){opacity:.35}
 
-.board{position:relative;border-radius:18px;background:var(--phase);color:#fff;padding:clamp(16px,3vw,28px);overflow:hidden;transition:background .35s;isolation:isolate;border:1px solid #2c2c2c;touch-action:pan-y}
+.board{cursor:pointer;-webkit-user-select:none;user-select:none;position:relative;border-radius:18px;background:var(--phase);color:#fff;padding:clamp(16px,3vw,28px);overflow:hidden;transition:background .35s;isolation:isolate;border:1px solid #2c2c2c;touch-action:pan-y}
 .board.prep{color:#141000}
 .board .wm{position:absolute;inset:10% 8% 24%;background:url(data:image/png;base64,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) center/contain no-repeat;opacity:.16;z-index:-1;pointer-events:none}
 .board.prep .wm{filter:invert(1);opacity:.12}
@@ -111,7 +111,7 @@ select{text-align:left;font-size:17px}
 .laps li span:last-child{color:var(--muted)}
 .note{color:var(--muted);font-size:14px;margin-top:14px}
 video.ns{position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none;left:0;bottom:0}
-@media(max-width:600px){.controls,.controls.three{grid-template-columns:1fr 1fr 1fr}.controls .main{grid-column:1/-1}.controls.three .main{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.awake{margin-left:0}}
+@media(max-width:600px){.controls{grid-template-columns:1fr 1fr 1fr}.controls.three{grid-template-columns:1fr 1fr}.controls .main{grid-column:1/-1}.controls.three .main{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.awake{margin-left:0}}
 </style>
 </head>
 <body>
@@ -172,11 +172,19 @@ video.ns{position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none;lef
 
   <!-- Countdown mode -->
   <div id="paneCd" hidden>
+    <h2>Countdown presets</h2>
+    <div class="presets" id="cdmine"></div>
+    <p class="hint">Tap a preset to load it. Hold it to delete it.</p>
     <h2>Countdown</h2>
     <div class="set">
       <div class="grid one">
         <div><label for="cm">Time</label><div class="pair"><input id="cm" type="number" min="0" max="599" inputmode="numeric" aria-label="Countdown minutes">:<input id="cs" type="number" min="0" max="59" inputmode="numeric" aria-label="Countdown seconds"></div></div>
       </div>
+      <form class="savebox" id="cdForm">
+        <input id="cname" maxlength="30" placeholder="Name (optional), e.g. Plank" aria-label="Countdown preset name">
+        <button type="submit">Save as preset</button>
+      </form>
+      <p class="msg" id="cmsg"></p>
     </div>
   </div>
 
@@ -205,7 +213,7 @@ video.ns{position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none;lef
       <label><input type="checkbox" id="afs" checked> Full screen when turned sideways</label>
     </div>
   </div>
-  <p class="note">Swipe the clock left or right to switch mode. Turn the phone sideways for full screen; tap the clock there to pause.</p>
+  <p class="note">Tap the clock to start or pause. Swipe it left or right to switch mode. Turn the phone sideways for full screen.</p>
 </div>
 <video class="ns" id="ns" src="data:video/mp4;base64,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NiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTIgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0xIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4yMACAAAAAJ2WIhAAazn/s/8JV/9j2RKK//998uet5csTV4DYpyj65O/QdYCE17QEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAADEGaIRiDWc/+2qajQAEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAH" muted playsinline loop preload="auto" aria-hidden="true"></video>
 
@@ -227,15 +235,17 @@ const fmtSw=s=>{const t=Math.floor(s*10+1e-6),h=Math.floor(t/36000),m=Math.floor
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let cfg={mode:'timer',r:300,x:60,k:6,p:10,cd:180,snd:true,wrn:true,kon:true,afs:true,stype:'ring'};
-let mine=null;
+let mine=null,cdl=null;
 try{
   Object.assign(cfg,JSON.parse(localStorage.getItem('wbTimer')||'{}'));
   const raw=localStorage.getItem('wbTimerPresets');
   mine=raw===null?null:JSON.parse(raw);
+  const rc=localStorage.getItem('wbTimerCd');cdl=rc===null?null:JSON.parse(rc);
 }catch(e){}
 if(!Array.isArray(mine))mine=DEFAULTS.map(p=>({...p}));
+if(!Array.isArray(cdl))cdl=[60,120,180,300,600].map(t=>({n:'',t}));
 if(!MODES.includes(cfg.mode))cfg.mode='timer';
-const save=()=>{try{localStorage.setItem('wbTimer',JSON.stringify(cfg));localStorage.setItem('wbTimerPresets',JSON.stringify(mine))}catch(e){}};
+const save=()=>{try{localStorage.setItem('wbTimer',JSON.stringify(cfg));localStorage.setItem('wbTimerPresets',JSON.stringify(mine));localStorage.setItem('wbTimerCd',JSON.stringify(cdl))}catch(e){}};
 
 let st={phase:'idle',round:1,left:cfg.r,dur:cfg.r,running:false,total:0,warned:false,lastTick:-1,el:0,laps:[]};
 let last=0,iv=0,ac=null,lock=null;
@@ -333,31 +343,45 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- presets (all deletable: hold to delete) ---------- */
 const same=p=>p.r===cfg.r&&p.x===cfg.x&&p.k===cfg.k;
 const desc=p=>`${fmt(p.r)}${p.x?' / '+fmt(p.x):''} ×${p.k}`;
-let askDel=-1;
+const LISTS={
+  t:{el:'mine',msg:'msg',arr:()=>mine,label:p=>`${esc(p.n)} · ${desc(p)}`,on:same,name:p=>p.n,
+     use:p=>{cfg.r=p.r;cfg.x=p.x;cfg.k=p.k;if(p.p!=null)cfg.p=p.p},
+     empty:'No presets. Set the times below, give it a name and press “Save as preset”.'},
+  c:{el:'cdmine',msg:'cmsg',arr:()=>cdl,label:p=>p.n?`${esc(p.n)} · ${fmt(p.t)}`:fmt(p.t),on:p=>p.t===cfg.cd,name:p=>p.n||fmt(p.t),
+     use:p=>{cfg.cd=p.t},
+     empty:'No countdown presets. Set a time below and press “Save as preset”.'}
+};
+let ask={t:-1,c:-1};
 function presetsHtml(){
-  $('mine').innerHTML=mine.length?mine.map((p,i)=>`<div class="pre${same(p)?' on':''}${askDel===i?' ask':''}" data-i="${i}"><button class="use" data-m="${i}">${esc(p.n)} · ${desc(p)}</button>${askDel===i?`<button class="del" data-d="${i}">Delete</button>`:''}</div>`).join(''):'<p class="empty">No presets. Set the times below, give it a name and press “Save as preset”.</p>';
+  for(const k in LISTS){
+    const L=LISTS[k],a=L.arr();
+    $(L.el).innerHTML=a.length?a.map((p,i)=>`<div class="pre${L.on(p)?' on':''}${ask[k]===i?' ask':''}"><button class="use" data-m="${i}">${L.label(p)}</button>${ask[k]===i?`<button class="del" data-d="${i}">Delete</button>`:''}</div>`).join(''):`<p class="empty">${L.empty}</p>`;
+  }
 }
-function usePreset(p){cfg.r=p.r;cfg.x=p.x;cfg.k=p.k;if(p.p!=null)cfg.p=p.p;save();fillInputs();presetsHtml();resetAll()}
+function usePreset(k,p){LISTS[k].use(p);save();fillInputs();presetsHtml();resetAll()}
 let holdT=0,held=false,holdEl=null,hx=0,hy=0;
-$('mine').addEventListener('pointerdown',e=>{
-  const b=e.target.closest('.use');if(!b)return;
-  held=false;holdEl=b.parentElement;hx=e.clientX;hy=e.clientY;holdEl.classList.add('pressing');
-  clearTimeout(holdT);
-  holdT=setTimeout(()=>{held=true;holdEl&&holdEl.classList.remove('pressing');askDel=+b.dataset.m;presetsHtml();try{navigator.vibrate&&navigator.vibrate(30)}catch(err){}},600);
-});
 const cancelHold=()=>{clearTimeout(holdT);holdEl&&holdEl.classList.remove('pressing')};
-$('mine').addEventListener('pointermove',e=>{if(Math.abs(e.clientX-hx)>10||Math.abs(e.clientY-hy)>10)cancelHold()});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>$('mine').addEventListener(ev,cancelHold));
-$('mine').addEventListener('contextmenu',e=>e.preventDefault());
-$('mine').addEventListener('click',e=>{
-  const d=e.target.closest('.del');
-  if(d){const i=+d.dataset.d,n=mine[i].n;mine.splice(i,1);askDel=-1;save();presetsHtml();say(`Deleted “${n}”.`);return}
-  const b=e.target.closest('.use');if(!b)return;
-  if(held){held=false;return}
-  if(askDel>=0){askDel=-1;presetsHtml();return}
-  usePreset(mine[+b.dataset.m]);
-});
-document.addEventListener('click',e=>{if(askDel>=0&&!e.target.closest('#mine')){askDel=-1;presetsHtml()}});
+for(const k in LISTS){
+  const el=$(LISTS[k].el);
+  el.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('.use');if(!b)return;
+    held=false;holdEl=b.parentElement;hx=e.clientX;hy=e.clientY;holdEl.classList.add('pressing');
+    clearTimeout(holdT);
+    holdT=setTimeout(()=>{held=true;holdEl&&holdEl.classList.remove('pressing');ask={t:-1,c:-1};ask[k]=+b.dataset.m;presetsHtml();try{navigator.vibrate&&navigator.vibrate(30)}catch(err){}},600);
+  });
+  el.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-hx)>10||Math.abs(e.clientY-hy)>10)cancelHold()});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,cancelHold));
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('click',e=>{
+    const L=LISTS[k],a=L.arr(),d=e.target.closest('.del');
+    if(d){const i=+d.dataset.d,n=L.name(a[i]);a.splice(i,1);ask[k]=-1;save();presetsHtml();say(`Deleted “${n}”.`,L.msg);return}
+    const b=e.target.closest('.use');if(!b)return;
+    if(held){held=false;return}
+    if(ask[k]>=0){ask[k]=-1;presetsHtml();return}
+    usePreset(k,a[+b.dataset.m]);
+  });
+}
+document.addEventListener('click',e=>{if((ask.t>=0||ask.c>=0)&&!e.target.closest('.presets')){ask={t:-1,c:-1};presetsHtml()}});
 $('saveForm').addEventListener('submit',e=>{
   e.preventDefault();readInputs();
   const n=$('pname').value.trim()||desc(cfg);
@@ -365,9 +389,17 @@ $('saveForm').addEventListener('submit',e=>{
   const i=mine.findIndex(m=>m.n.toLowerCase()===n.toLowerCase());
   if(i>=0)mine[i]=p;else mine.push(p);
   save();presetsHtml();$('pname').value='';$('pname').blur();
-  say(i>=0?`Updated “${n}”.`:`Saved “${n}”.`);
+  say(i>=0?`Updated “${n}”.`:`Saved “${n}”.`,'msg');
 });
-let mt=0;function say(t){$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',3500)}
+$('cdForm').addEventListener('submit',e=>{
+  e.preventDefault();readInputs();
+  const n=$('cname').value.trim(),p={n,t:cfg.cd};
+  const i=n?cdl.findIndex(m=>m.n.toLowerCase()===n.toLowerCase()):cdl.findIndex(m=>!m.n&&m.t===cfg.cd);
+  if(i>=0)cdl[i]=p;else{cdl.push(p);if(!n)cdl.sort((a,b)=>(a.n?1:0)-(b.n?1:0)||a.t-b.t)}
+  save();presetsHtml();$('cname').value='';$('cname').blur();
+  const nm=n||fmt(cfg.cd);say(i>=0?`Updated “${nm}”.`:`Saved “${nm}”.`,'cmsg');
+});
+const mts={};function say(t,id){$(id).textContent=t;clearTimeout(mts[id]);mts[id]=setTimeout(()=>$(id).textContent='',3500)}
 
 /* ---------- settings ---------- */
 function fillInputs(){
@@ -409,11 +441,13 @@ function layout(){
 }
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.mode)});
 let sx=0,sy=0,swOk=false;
-$('board').addEventListener('pointerdown',e=>{if(document.body.classList.contains('fsm')||e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;swOk=true});
+$('board').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;swOk=true});
+$('board').addEventListener('pointercancel',()=>{swOk=false});
 $('board').addEventListener('pointerup',e=>{
   if(!swOk)return;swOk=false;
   const dx=e.clientX-sx,dy=e.clientY-sy;
-  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){
+  if(Math.abs(dx)<12&&Math.abs(dy)<12){toggle();return}
+  if(!document.body.classList.contains('fsm')&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){
     const i=MODES.indexOf(cfg.mode),j=(i+(dx<0?1:-1)+MODES.length)%MODES.length;setMode(MODES[j]);
   }
 });
@@ -539,13 +573,13 @@ function pushStatus(force){
   }else if(active){
     const p=st.running?'':'Paused · ';
     if(m==='sw'){
-      o.down=false;o.when=Date.now()-st.el*1000;o.color='#17a34a';o.skip='Lap';
+      o.down=false;o.when=Date.now()-st.el*1000;o.color=st.running?'#17a34a':'#5b5f6b';o.skip='Lap';
       o.title=p+'Stopwatch'+(st.laps.length?` · lap ${st.laps.length+1}`:'');
       o.text=st.running?'Running':`${fmtSw(st.el)} on the clock`;
     }else{
       o.down=true;o.when=Date.now()+st.left*1000;
       const name=m==='cd'?'Countdown':{prep:'Get ready',roll:'Roll',rest:'Rest'}[ph];
-      o.color=ph==='prep'?'#f5b700':ph==='rest'?'#d7263d':'#17a34a';
+      o.color=!st.running?'#5b5f6b':ph==='prep'?'#f5b700':ph==='rest'?'#d7263d':'#17a34a';
       o.title=p+name+(m==='timer'?` · Round ${Math.min(st.round,cfg.k)}/${cfg.k}`:'');
       if(!st.running)o.text=`${fmt(st.left)} left`;
       else if(m==='cd')o.text=`Countdown ${fmt(cfg.cd)}`;
@@ -590,7 +624,6 @@ else window.addEventListener('orientationchange',onTurn);
 /* ---------- wiring ---------- */
 $('go').onclick=toggle;$('reset').onclick=resetAll;$('skip').onclick=skip;
 $('fgo').onclick=toggle;$('freset').onclick=resetAll;$('fskip').onclick=skip;
-$('clock').onclick=()=>{if(inFs())toggle()};
 $('fs').onclick=()=>enterFs(false);$('fexit').onclick=exitFs;
 window.wbBack=()=>{if(inFs()){exitFs();return 1}return 0};
 document.addEventListener('keydown',e=>{
